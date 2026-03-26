@@ -3,134 +3,609 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ServiceConnect</title>
+  <title>LocalV Connect | Book Nearby Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
   <style>
-    * {margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif;}
-    body {background: linear-gradient(135deg, #1e3c72, #2a5298); color:#fff;}
-
-    header {
-      display:flex; justify-content:space-between; align-items:center;
-      padding:20px 40px; background: rgba(0,0,0,0.3);
+    :root {
+      --bg: #f4f2ee;
+      --ink: #1f1f1f;
+      --card: #fefcf8;
+      --accent: #ff5f1f;
+      --accent-deep: #c9420f;
+      --teal: #0f8a76;
+      --line: #d6cfbf;
+      --soft: #f0e9db;
     }
 
-    header h1 {font-size:28px;}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    nav a {
-      margin-left:20px; color:white; text-decoration:none; font-weight:bold;
+    body {
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 0% 0%, #fff0da 0%, transparent 30%),
+        radial-gradient(circle at 100% 20%, #d6efe8 0%, transparent 35%),
+        var(--bg);
+      min-height: 100vh;
+    }
+
+    .shell {
+      width: min(1150px, 92vw);
+      margin: 0 auto;
+      padding: 24px 0 48px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 34px;
+    }
+
+    .brand {
+      font-family: "Bebas Neue", sans-serif;
+      letter-spacing: 1px;
+      font-size: 2.3rem;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    button,
+    .pill {
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .pill {
+      padding: 10px 16px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .hero {
-      text-align:center; padding:60px 20px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
     }
 
-    .hero h2 {font-size:40px; margin-bottom:10px;}
-
-    .search-box {
-      margin-top:20px;
+    .hero-main,
+    .hero-side,
+    .panel,
+    .provider,
+    .checkout {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 8px 24px rgba(31, 31, 31, 0.07);
     }
 
-    .search-box input {
-      padding:12px; width:250px; border:none; border-radius:5px;
+    .hero-main {
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .search-box button {
-      padding:12px 20px; border:none; background:#ff9800; color:white;
-      border-radius:5px; cursor:pointer;
+    .hero-main::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -60px;
+      top: -90px;
+      border-radius: 50%;
+      background: linear-gradient(150deg, #ffd166, #ff8244);
+      opacity: 0.35;
     }
 
-    .services {
-      display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
-      gap:20px; padding:40px;
+    .eyebrow {
+      font-size: 0.83rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: #6e6b64;
+      margin-bottom: 12px;
+      display: inline-block;
     }
 
-    .card {
-      background:white; color:black; padding:20px; border-radius:10px;
-      text-align:center; transition:0.3s;
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3.5rem);
+      line-height: 0.95;
+      font-family: "Bebas Neue", sans-serif;
+      font-weight: 400;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
     }
 
-    .card:hover {
-      transform:scale(1.05);
+    .hero p {
+      color: #4f4b42;
+      margin-bottom: 22px;
+      max-width: 56ch;
     }
 
-    .card button {
-      margin-top:10px; padding:10px; border:none;
-      background:#1e3c72; color:white; border-radius:5px; cursor:pointer;
+    .finder {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr auto;
+      gap: 10px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: 1px solid #c9c1af;
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .cta {
+      padding: 0 18px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 14px;
+      font-size: 0.95rem;
+    }
+
+    .cta:hover {
+      background: var(--accent-deep);
+      transform: translateY(-1px);
+    }
+
+    .hero-side {
+      padding: 22px;
+      background:
+        linear-gradient(130deg, rgba(15, 138, 118, 0.09), transparent 45%),
+        var(--card);
+    }
+
+    .hero-side h2 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .metric {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.3rem;
+      margin-bottom: 3px;
+      color: #151515;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      padding: 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #fff;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: #ffe3d6;
+      border-color: #ffb89a;
+      color: #7d2b07;
+    }
+
+    .provider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 12px;
+    }
+
+    .provider {
+      padding: 14px;
+      display: grid;
+      gap: 10px;
+      animation: rise 0.55s ease both;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(9px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .provider h3 {
+      font-size: 1.04rem;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.87rem;
+      color: #615a4e;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-size: 0.77rem;
+      background: var(--soft);
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: #5e5545;
+    }
+
+    .book {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #1f1f1f;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .book:hover {
+      background: #000;
+      transform: translateY(-1px);
+    }
+
+    .checkout {
+      padding: 20px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .checkout h3 {
+      margin-bottom: 10px;
+    }
+
+    .checkout-card {
+      border: 1px dashed #bdb39d;
+      background: #fff;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+      color: #524a3e;
+      min-height: 100px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+      font-size: 0.93rem;
+    }
+
+    .payment-options {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .pay-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .pay-item.active {
+      border-color: #0f8a76;
+      background: #e8f6f2;
+    }
+
+    .pay-now {
+      width: 100%;
+      padding: 12px;
+      background: var(--teal);
+      color: #fff;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+
+    .pay-now:hover {
+      filter: brightness(0.92);
+    }
+
+    .tiny {
+      font-size: 0.8rem;
+      color: #6d675d;
+      margin-top: 9px;
     }
 
     footer {
-      text-align:center; padding:20px; background:rgba(0,0,0,0.4);
+      margin-top: 30px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: #6c665b;
+    }
+
+    @media (max-width: 960px) {
+      .hero,
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .checkout {
+        position: static;
+      }
+
+      .finder {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">Local<span>V</span> Connect</div>
+      <div class="actions">
+        <a class="pill" href="#providers">Explore Nearby</a>
+        <a class="pill" href="#checkout">Bookings & Payments</a>
+      </div>
+    </header>
 
-<header>
-  <h1>ServiceConnect</h1>
-  <nav>
-    <a href="#">Home</a>
-    <a href="#services">Services</a>
-    <a href="#">Login</a>
-  </nav>
-</header>
+    <section class="hero">
+      <article class="hero-main">
+        <span class="eyebrow">On-demand local marketplace</span>
+        <h1>Book trusted service providers around your neighborhood</h1>
+        <p>
+          A specialized digital platform for plumbing, cleaning, food delivery, contractors,
+          repairs, salon-at-home, and many more service categories with secure payment at booking.
+        </p>
+        <div class="finder">
+          <input id="searchInput" type="text" placeholder="Search: plumber, cleaner, food delivery...">
+          <select id="distanceFilter">
+            <option value="all">Any Distance</option>
+            <option value="2">Within 2 km</option>
+            <option value="5">Within 5 km</option>
+            <option value="10">Within 10 km</option>
+          </select>
+          <button class="cta" id="searchBtn">Find</button>
+        </div>
+      </article>
 
-<section class="hero">
-  <h2>Find Trusted Services Near You</h2>
-  <p>Plumbers, Electricians, Cleaners & More</p>
-  <div class="search-box">
-    <input type="text" id="search" placeholder="Search service...">
-    <button onclick="searchService()">Search</button>
+      <aside class="hero-side">
+        <h2>Live platform snapshot</h2>
+        <div class="metrics">
+          <div class="metric"><strong>1,240+</strong>Active providers</div>
+          <div class="metric"><strong>15 mins</strong>Average response</div>
+          <div class="metric"><strong>42</strong>Service categories</div>
+          <div class="metric"><strong>98%</strong>Payment success rate</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="workspace">
+      <div class="panel" id="providers">
+        <div class="panel-header">
+          <h2>Nearby Service Providers</h2>
+          <small id="resultCount">Showing 8 providers</small>
+        </div>
+
+        <div class="chips" id="categoryChips">
+          <button class="chip active" data-category="all">All Services</button>
+          <button class="chip" data-category="plumber">Plumbers</button>
+          <button class="chip" data-category="cleaner">Cleaners</button>
+          <button class="chip" data-category="delivery">Food Delivery</button>
+          <button class="chip" data-category="contractor">Contractors</button>
+        </div>
+
+        <div class="provider-grid" id="providerGrid"></div>
+      </div>
+
+      <aside class="checkout" id="checkout">
+        <h3>Booking + Payment</h3>
+        <div class="checkout-card" id="bookingCard">
+          Select a provider to create an instant booking and proceed with payment.
+        </div>
+
+        <div class="row"><span>Service Fee</span><strong id="fee">$0.00</strong></div>
+        <div class="row"><span>Platform Charge</span><strong>$2.50</strong></div>
+        <div class="row"><span>Total</span><strong id="total">$0.00</strong></div>
+
+        <div class="payment-options" id="paymentOptions">
+          <button class="pay-item active" data-pay="Card">Card <span>Visa / Mastercard</span></button>
+          <button class="pay-item" data-pay="Wallet">Wallet <span>Apple Pay / Google Pay</span></button>
+          <button class="pay-item" data-pay="Cash">Cash <span>Pay on service</span></button>
+        </div>
+
+        <button class="pay-now" id="payNow">Confirm Booking</button>
+        <p class="tiny" id="paymentState">No booking selected yet.</p>
+      </aside>
+    </section>
+
+    <footer>
+      LocalV Connect, 2026. Designed for neighborhood-first services with easy booking and secure payments.
+    </footer>
   </div>
-</section>
 
-<section id="services" class="services">
-  <div class="card">
-    <h3>Plumber</h3>
-    <p>Fix leaks & pipes</p>
-    <button onclick="book('Plumber')">Book</button>
-  </div>
+  <script>
+    const providers = [
+      { name: "PipePro Squad", category: "plumber", rating: 4.9, distance: 1.2, fee: 38, eta: "20 min", tags: ["Leak Repair", "Emergency", "Verified"] },
+      { name: "FreshNest Cleaning", category: "cleaner", rating: 4.8, distance: 2.5, fee: 29, eta: "35 min", tags: ["Home", "Office", "Eco-safe"] },
+      { name: "QuickBite Riders", category: "delivery", rating: 4.7, distance: 1.8, fee: 12, eta: "18 min", tags: ["Meals", "Groceries", "24/7"] },
+      { name: "Brick & Beam Works", category: "contractor", rating: 4.9, distance: 4.4, fee: 65, eta: "45 min", tags: ["Renovation", "Painting", "Insured"] },
+      { name: "MetroFix Plumbing", category: "plumber", rating: 4.6, distance: 5.6, fee: 34, eta: "30 min", tags: ["Install", "Maintenance"] },
+      { name: "SparkleLine Home Care", category: "cleaner", rating: 4.7, distance: 3.1, fee: 26, eta: "25 min", tags: ["Deep Clean", "Sofa", "Steam"] },
+      { name: "Urban Plate Dash", category: "delivery", rating: 4.5, distance: 6.9, fee: 10, eta: "28 min", tags: ["Fast Delivery", "Track Live"] },
+      { name: "BuildRight Contractors", category: "contractor", rating: 4.8, distance: 8.3, fee: 70, eta: "55 min", tags: ["Civil", "Electrical", "Certified"] }
+    ];
 
-  <div class="card">
-    <h3>Electrician</h3>
-    <p>Electrical repairs</p>
-    <button onclick="book('Electrician')">Book</button>
-  </div>
+    const providerGrid = document.getElementById("providerGrid");
+    const resultCount = document.getElementById("resultCount");
+    const categoryChips = document.getElementById("categoryChips");
+    const distanceFilter = document.getElementById("distanceFilter");
+    const searchInput = document.getElementById("searchInput");
+    const searchBtn = document.getElementById("searchBtn");
 
-  <div class="card">
-    <h3>Cleaner</h3>
-    <p>Home cleaning</p>
-    <button onclick="book('Cleaner')">Book</button>
-  </div>
+    const bookingCard = document.getElementById("bookingCard");
+    const feeEl = document.getElementById("fee");
+    const totalEl = document.getElementById("total");
+    const payNowBtn = document.getElementById("payNow");
+    const paymentState = document.getElementById("paymentState");
 
-  <div class="card">
-    <h3>Food Delivery</h3>
-    <p>Order food quickly</p>
-    <button onclick="book('Food Delivery')">Book</button>
-  </div>
-</section>
+    let selectedCategory = "all";
+    let selectedProvider = null;
+    let selectedPayment = "Card";
 
-<footer>
-  <p>© 2026 ServiceConnect | All rights reserved</p>
-</footer>
+    function renderProviders() {
+      const term = searchInput.value.trim().toLowerCase();
+      const distance = distanceFilter.value;
 
-<script>
-  function searchService() {
-    let input = document.getElementById('search').value.toLowerCase();
-    let cards = document.querySelectorAll('.card');
+      const filtered = providers.filter((p) => {
+        const categoryMatch = selectedCategory === "all" || p.category === selectedCategory;
+        const distanceMatch = distance === "all" || p.distance <= Number(distance);
+        const textMatch = !term || `${p.name} ${p.category} ${p.tags.join(" ")}`.toLowerCase().includes(term);
+        return categoryMatch && distanceMatch && textMatch;
+      });
 
-    cards.forEach(card => {
-      let title = card.querySelector('h3').innerText.toLowerCase();
-      if(title.includes(input)) {
-        card.style.display = 'block';
-      } else {
-        card.style.display = 'none';
+      providerGrid.innerHTML = filtered.map((p, idx) => `
+        <article class="provider" style="animation-delay:${idx * 0.04}s">
+          <h3>${p.name}</h3>
+          <div class="meta"><span>${capitalize(p.category)}</span><span>${p.distance.toFixed(1)} km away</span></div>
+          <div class="meta"><span>Rating ${p.rating}★</span><span>ETA ${p.eta}</span></div>
+          <div class="tags">${p.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}</div>
+          <button class="book" data-name="${p.name}">Book for $${p.fee}</button>
+        </article>
+      `).join("");
+
+      resultCount.textContent = `Showing ${filtered.length} provider${filtered.length === 1 ? "" : "s"}`;
+    }
+
+    function capitalize(text) {
+      return text.charAt(0).toUpperCase() + text.slice(1);
+    }
+
+    categoryChips.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      selectedCategory = chip.dataset.category;
+      document.querySelectorAll(".chip").forEach((el) => el.classList.remove("active"));
+      chip.classList.add("active");
+      renderProviders();
+    });
+
+    searchBtn.addEventListener("click", renderProviders);
+    distanceFilter.addEventListener("change", renderProviders);
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") renderProviders();
+    });
+
+    providerGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest(".book");
+      if (!btn) return;
+
+      const provider = providers.find((p) => p.name === btn.dataset.name);
+      if (!provider) return;
+
+      selectedProvider = provider;
+      const total = provider.fee + 2.5;
+
+      bookingCard.innerHTML = `
+        <strong>${provider.name}</strong><br>
+        ${capitalize(provider.category)} service at <strong>${provider.distance.toFixed(1)} km</strong><br>
+        Arrival in ${provider.eta}
+      `;
+
+      feeEl.textContent = `$${provider.fee.toFixed(2)}`;
+      totalEl.textContent = `$${total.toFixed(2)}`;
+      paymentState.textContent = `Ready to pay with ${selectedPayment}.`;
+    });
+
+    document.getElementById("paymentOptions").addEventListener("click", (e) => {
+      const pay = e.target.closest(".pay-item");
+      if (!pay) return;
+
+      selectedPayment = pay.dataset.pay;
+      document.querySelectorAll(".pay-item").forEach((item) => item.classList.remove("active"));
+      pay.classList.add("active");
+
+      if (selectedProvider) {
+        paymentState.textContent = `Ready to pay with ${selectedPayment}.`;
       }
     });
-  }
 
-  function book(service) {
-    alert('Booking confirmed for ' + service);
-  }
-</script>
+    payNowBtn.addEventListener("click", () => {
+      if (!selectedProvider) {
+        paymentState.textContent = "Select a provider first to continue.";
+        return;
+      }
 
+      paymentState.textContent = `Booking confirmed with ${selectedProvider.name}. Payment mode: ${selectedPayment}.`;
+    });
+
+    renderProviders();
+  </script>
 </body>
 </html>
